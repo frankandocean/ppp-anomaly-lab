@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .crc import FCS_GOOD, fcs16
+from .crc import FCS_GOOD, fcs16, fcs_bytes
 
 FLAG = 0x7E
 ESC = 0x7D
@@ -125,8 +125,7 @@ class PPPFrame:
     @property
     def fcs(self) -> int:
         """本帧 FCS 字段的数值（小端写入线上的两个字节）。"""
-        body = self.body
-        return int.from_bytes((fcs16(body) ^ 0xFFFF).to_bytes(2, "little"), "little")
+        return int.from_bytes(fcs_bytes(self.body), "little")
 
     def with_fcs(self) -> bytes:
         """帧体 + FCS（未填充、无定界符）。"""
@@ -243,9 +242,7 @@ def _close_frame(
         frame.protocol = int.from_bytes(unescaped[2:4], "big")
         frame.info = unescaped[4:-2]
         frame.fcs_received = int.from_bytes(unescaped[-2:], "little")
-        frame.fcs_expected = int.from_bytes(
-            (fcs16(unescaped[:-2]) ^ 0xFFFF).to_bytes(2, "little"), "little"
-        )
+        frame.fcs_expected = int.from_bytes(fcs_bytes(unescaped[:-2]), "little")
         frame.fcs_ok = fcs16(unescaped) == FCS_GOOD
         if frame.address != 0xFF:
             frame.issues.append(

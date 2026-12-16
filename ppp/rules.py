@@ -176,9 +176,8 @@ def analyze(stream: bytes) -> Detection:
     for finding in findings:
         if not finding.evidence:
             finding.evidence = _hex_context(stream, finding.offset)
-    findings.sort(key=lambda f: (f.offset, f.code))
-    # 同偏移的定界诊断优先展示
-    findings.sort(key=lambda f: (f.offset, 0 if f.code == "delimiter_suspect" else 1))
+    # 同偏移的定界诊断优先展示；单次排序同时稳定按偏移与规则码排序
+    findings.sort(key=lambda f: (f.offset, 0 if f.code == "delimiter_suspect" else 1, f.code))
 
     codes = {finding.code for finding in findings}
     family = _diagnose(codes)

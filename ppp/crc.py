@@ -7,15 +7,23 @@
 FCS_GOOD = 0xF0B8
 
 
-def fcs16(data: bytes, fcs: int = 0xFFFF) -> int:
-    """按 RFC 1662 逐字节计算 CRC-16-CCITT（多项式 0x8408，初值 0xFFFF）。"""
-    for octet in data:
-        fcs ^= octet
+def _build_table() -> tuple[int, ...]:
+    table = []
+    for value in range(256):
+        crc = value
         for _ in range(8):
-            if fcs & 1:
-                fcs = (fcs >> 1) ^ 0x8408
-            else:
-                fcs >>= 1
+            crc = (crc >> 1) ^ 0x8408 if crc & 1 else crc >> 1
+        table.append(crc & 0xFFFF)
+    return tuple(table)
+
+
+_CRC_TABLE = _build_table()
+
+
+def fcs16(data: bytes, fcs: int = 0xFFFF) -> int:
+    """按 RFC 1662 计算 CRC-16-CCITT（多项式 0x8408，初值 0xFFFF，查表实现）。"""
+    for octet in data:
+        fcs = (fcs >> 8) ^ _CRC_TABLE[(fcs ^ octet) & 0xFF]
     return fcs & 0xFFFF
 
 
