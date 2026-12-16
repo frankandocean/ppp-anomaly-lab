@@ -1,0 +1,1514 @@
+{
+  "generated_at": "2026-11-26T21:28:40+08:00",
+  "dataset": {
+    "total": 27,
+    "family_counts": {
+      "clean": 9,
+      "delimiter": 4,
+      "escape": 5,
+      "fcs": 3,
+      "truncation": 3,
+      "field": 3
+    },
+    "tricky": [
+      "e05"
+    ]
+  },
+  "llm_config": {
+    "configured": false,
+    "mode": "simulated",
+    "provider": "LongCat",
+    "model": "LongCat-Flash-Lite",
+    "base_url": "https://api.longcat.chat/openai/v1",
+    "key_from_env": false,
+    "note": "未检测到 API Key：当前为离线字节模式仿真，结论仅用于演示流程，不代表真实 LLM 输出。"
+  },
+  "metrics": {
+    "rules": {
+      "evaluated": 27,
+      "errors": 0,
+      "family": {
+        "family_accuracy": 0.9629629629629629,
+        "family_accuracy_non_tricky": 1.0,
+        "family_correct": 26,
+        "family_total": 27,
+        "per_family": {
+          "clean": {
+            "support": 9,
+            "recall": 1.0
+          },
+          "delimiter": {
+            "support": 4,
+            "recall": 1.0
+          },
+          "escape": {
+            "support": 5,
+            "recall": 0.8
+          },
+          "fcs": {
+            "support": 3,
+            "recall": 1.0
+          },
+          "truncation": {
+            "support": 3,
+            "recall": 1.0
+          },
+          "field": {
+            "support": 3,
+            "recall": 1.0
+          },
+          "unknown": {
+            "support": 0,
+            "recall": null
+          }
+        },
+        "confusion": {
+          "clean": {
+            "clean": 9,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "delimiter": {
+            "clean": 0,
+            "delimiter": 4,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "escape": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 4,
+            "fcs": 1,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "fcs": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 3,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "truncation": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 3,
+            "field": 0,
+            "unknown": 0
+          },
+          "field": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "binary": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 18,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0
+      },
+      "latency": {
+        "count": 27,
+        "mean_ms": 0.05,
+        "median_ms": 0.05,
+        "p95_ms": 0.07
+      }
+    },
+    "llm": {
+      "evaluated": 27,
+      "errors": 0,
+      "family": {
+        "family_accuracy": 0.8518518518518519,
+        "family_accuracy_non_tricky": 0.8846153846153846,
+        "family_correct": 23,
+        "family_total": 27,
+        "per_family": {
+          "clean": {
+            "support": 9,
+            "recall": 1.0
+          },
+          "delimiter": {
+            "support": 4,
+            "recall": 1.0
+          },
+          "escape": {
+            "support": 5,
+            "recall": 0.8
+          },
+          "fcs": {
+            "support": 3,
+            "recall": 0.0
+          },
+          "truncation": {
+            "support": 3,
+            "recall": 1.0
+          },
+          "field": {
+            "support": 3,
+            "recall": 1.0
+          },
+          "unknown": {
+            "support": 0,
+            "recall": null
+          }
+        },
+        "confusion": {
+          "clean": {
+            "clean": 9,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "delimiter": {
+            "clean": 0,
+            "delimiter": 4,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "escape": {
+            "clean": 1,
+            "delimiter": 0,
+            "escape": 4,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "fcs": {
+            "clean": 3,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          },
+          "truncation": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 3,
+            "field": 0,
+            "unknown": 0
+          },
+          "field": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "clean": 0,
+            "delimiter": 0,
+            "escape": 0,
+            "fcs": 0,
+            "truncation": 0,
+            "field": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "binary": {
+        "accuracy": 0.8518518518518519,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1": 0.8750000000000001,
+        "tp": 14,
+        "fp": 0,
+        "tn": 9,
+        "fn": 4
+      },
+      "latency": {
+        "count": 27,
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "calls_with_usage": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "simulated": true
+    },
+    "comparison": {
+      "anomaly_agreement": 0.8518518518518519,
+      "compared": 27
+    }
+  },
+  "scenarios": [
+    {
+      "sid": "c01",
+      "title": "单帧（文本含 ~ } 与控制字符）",
+      "family": "clean",
+      "tricky": false,
+      "description": "IPv4 帧，信息字段包含 0x7E、0x7D、0x11、0x13，发送端必须填充。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.065,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c02",
+      "title": "两帧 + 空闲定界符",
+      "family": "clean",
+      "tricky": false,
+      "description": "帧间出现连续 0x7E（空闲标志），接收端应忽略空段。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.062,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c03",
+      "title": "两帧共享一个定界符",
+      "family": "clean",
+      "tricky": false,
+      "description": "前一帧的结束标志同时作为后一帧的起始标志。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.059,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c04",
+      "title": "二进制载荷",
+      "family": "clean",
+      "tricky": false,
+      "description": "载荷覆盖 0x00–0x3F 与特殊字符，验证全字节透明传输。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.075,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c05",
+      "title": "LCP 控制帧",
+      "family": "clean",
+      "tricky": false,
+      "description": "协议字段 0xC021（LCP），信息字段为 Configure-Request。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.015,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c06",
+      "title": "空信息字段",
+      "family": "clean",
+      "tricky": false,
+      "description": "合法的空载荷帧，FCS 仍应正确。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.01,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c07",
+      "title": "三帧混合 + 空闲标志",
+      "family": "clean",
+      "tricky": false,
+      "description": "多条业务流交替，帧间使用空闲标志分隔。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.064,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c08",
+      "title": "特殊字节重复载荷",
+      "family": "clean",
+      "tricky": false,
+      "description": "载荷为 0x7E 0x7D 0x00 0xFF 的重复，填充逻辑压力测试。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.026,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "c09",
+      "title": "64 字节伪随机载荷",
+      "family": "clean",
+      "tricky": false,
+      "description": "覆盖更多字节组合，确认不会误报。",
+      "expected_codes": [],
+      "rules": {
+        "verdict": "clean",
+        "family": "clean",
+        "codes": [],
+        "error_count": 0,
+        "elapsed_ms": 0.071,
+        "findings": []
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "e01",
+      "title": "非法转义值",
+      "family": "escape",
+      "tricky": false,
+      "description": "把 ~ 的转义 7D 5E 改成 7D 5F：第二字节不在允许范围。",
+      "expected_codes": [
+        "invalid_escape"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "codes": [
+          "bad_fcs",
+          "invalid_escape"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.061,
+        "findings": [
+          {
+            "code": "invalid_escape",
+            "severity": "error",
+            "offset": 26,
+            "length": 1,
+            "message": "0x7D 0x5F 不是合法的转义序列"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x894C"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "confidence": 0.85,
+        "explanation": "检测到非法或残缺转义，接收端无法正确还原原始字节。",
+        "evidence": [
+          {
+            "offset": 26,
+            "bytes": "7D 5F",
+            "why": "0x7D 0x5F 不是合法的转义序列"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "e02",
+      "title": "对普通字符多余转义",
+      "family": "escape",
+      "tricky": false,
+      "description": "对 0x61（'a'）错误地发送 7D 61，接收端无法还原。",
+      "expected_codes": [
+        "invalid_escape"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "codes": [
+          "bad_fcs",
+          "invalid_escape"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.056,
+        "findings": [
+          {
+            "code": "invalid_escape",
+            "severity": "error",
+            "offset": 24,
+            "length": 1,
+            "message": "0x7D 0x61 不是合法的转义序列"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 50,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x7710"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "confidence": 0.85,
+        "explanation": "检测到非法或残缺转义，接收端无法正确还原原始字节。",
+        "evidence": [
+          {
+            "offset": 24,
+            "bytes": "7D 61",
+            "why": "0x7D 0x61 不是合法的转义序列"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "e03",
+      "title": "转义符截断",
+      "family": "escape",
+      "tricky": false,
+      "description": "结束定界符前多出一个 0x7D；0x7D 0x7E 中 0x7E 是标志而非转义字节，转义序列不完整。",
+      "expected_codes": [
+        "truncated_escape"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "codes": [
+          "bad_fcs",
+          "truncated_escape"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.054,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 49,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x7D50，应为 0xF028"
+          },
+          {
+            "code": "truncated_escape",
+            "severity": "error",
+            "offset": 50,
+            "length": 1,
+            "message": "转义符 0x7D 紧邻定界符，转义序列不完整"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "confidence": 0.85,
+        "explanation": "检测到非法或残缺转义，接收端无法正确还原原始字节。",
+        "evidence": [
+          {
+            "offset": 50,
+            "bytes": "7D",
+            "why": "转义符 0x7D 之后缺少字节"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "e04",
+      "title": "重复转义符",
+      "family": "escape",
+      "tricky": false,
+      "description": "把 } 的转义 7D 5D 写成 7D 7D，形成非法转义并吞掉后续字节。",
+      "expected_codes": [
+        "invalid_escape"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "codes": [
+          "bad_fcs",
+          "invalid_escape"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.054,
+        "findings": [
+          {
+            "code": "invalid_escape",
+            "severity": "error",
+            "offset": 29,
+            "length": 1,
+            "message": "0x7D 0x7D 不是合法的转义序列"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x1DFE"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "escape",
+        "confidence": 0.85,
+        "explanation": "检测到非法或残缺转义，接收端无法正确还原原始字节。",
+        "evidence": [
+          {
+            "offset": 29,
+            "bytes": "7D 7D",
+            "why": "0x7D 0x7D 不是合法的转义序列"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "e05",
+      "title": "漏转义（隐蔽错误）",
+      "family": "escape",
+      "tricky": true,
+      "description": "0x11 本应写作 7D 31，实际漏掉 0x7D；接收端看到合法字节 0x31。",
+      "expected_codes": [
+        "bad_fcs"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "fcs",
+        "codes": [
+          "bad_fcs"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.051,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 47,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0xF598"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "d01",
+      "title": "帧体中间插入 0x7E",
+      "family": "delimiter",
+      "tricky": false,
+      "description": "在信息字段中央插入未转义定界符，一帧被拆成两段残帧。",
+      "expected_codes": [
+        "delimiter_suspect"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "codes": [
+          "bad_address",
+          "bad_control",
+          "bad_fcs",
+          "delimiter_suspect",
+          "unknown_protocol"
+        ],
+        "error_count": 5,
+        "elapsed_ms": 0.068,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 23,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x3A64，应为 0x5F8D"
+          },
+          {
+            "code": "delimiter_suspect",
+            "severity": "error",
+            "offset": 25,
+            "length": 1,
+            "message": "相邻两帧均损坏，后一帧起始字节不是合法帧头，疑似帧体内混入了未转义的 0x7E"
+          },
+          {
+            "code": "bad_address",
+            "severity": "error",
+            "offset": 26,
+            "length": 1,
+            "message": "地址字段应为 0xFF，实际 0x20"
+          },
+          {
+            "code": "bad_control",
+            "severity": "error",
+            "offset": 27,
+            "length": 1,
+            "message": "控制字段应为 0x03（未编号信息），实际 0x7E"
+          },
+          {
+            "code": "unknown_protocol",
+            "severity": "warning",
+            "offset": 29,
+            "length": 1,
+            "message": "未知协议字段 0x207D（本实验未登记）"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 49,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x270B"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "confidence": 0.8,
+        "explanation": "字节流被拆成多个结构不完整的帧段，疑似定界符错位。",
+        "evidence": [
+          {
+            "offset": null,
+            "bytes": "",
+            "why": "多个帧段无法拼接成合法帧"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "d02",
+      "title": "漏填充导致 0x7E 裸露",
+      "family": "delimiter",
+      "tricky": false,
+      "description": "把 ~ 的填充对 7D 5E 直接替换成 0x7E，接收端提前收帧。",
+      "expected_codes": [
+        "delimiter_suspect"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "codes": [
+          "bad_address",
+          "bad_control",
+          "bad_fcs",
+          "delimiter_suspect",
+          "unknown_protocol"
+        ],
+        "error_count": 5,
+        "elapsed_ms": 0.067,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 24,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x203A，应为 0x8AE8"
+          },
+          {
+            "code": "delimiter_suspect",
+            "severity": "error",
+            "offset": 26,
+            "length": 1,
+            "message": "相邻两帧均损坏，后一帧起始字节不是合法帧头，疑似帧体内混入了未转义的 0x7E"
+          },
+          {
+            "code": "bad_address",
+            "severity": "error",
+            "offset": 27,
+            "length": 1,
+            "message": "地址字段应为 0xFF，实际 0x20"
+          },
+          {
+            "code": "bad_control",
+            "severity": "error",
+            "offset": 28,
+            "length": 1,
+            "message": "控制字段应为 0x03（未编号信息），实际 0x7D"
+          },
+          {
+            "code": "unknown_protocol",
+            "severity": "warning",
+            "offset": 30,
+            "length": 1,
+            "message": "未知协议字段 0x2011（本实验未登记）"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 47,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x4287"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "confidence": 0.8,
+        "explanation": "字节流被拆成多个结构不完整的帧段，疑似定界符错位。",
+        "evidence": [
+          {
+            "offset": null,
+            "bytes": "",
+            "why": "多个帧段无法拼接成合法帧"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "d03",
+      "title": "地址字节后插入 0x7E",
+      "family": "delimiter",
+      "tricky": false,
+      "description": "帧头第一个字节后出现定界符，产生 1 字节残帧与错位帧。",
+      "expected_codes": [
+        "delimiter_suspect"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "codes": [
+          "bad_address",
+          "bad_control",
+          "bad_fcs",
+          "delimiter_suspect",
+          "too_short",
+          "unknown_protocol"
+        ],
+        "error_count": 5,
+        "elapsed_ms": 0.068,
+        "findings": [
+          {
+            "code": "too_short",
+            "severity": "error",
+            "offset": 1,
+            "length": 1,
+            "message": "帧体仅 1 字节，至少需要 6 字节（地址+控制+协议+FCS）"
+          },
+          {
+            "code": "delimiter_suspect",
+            "severity": "error",
+            "offset": 2,
+            "length": 1,
+            "message": "相邻两帧均损坏，后一帧起始字节不是合法帧头，疑似帧体内混入了未转义的 0x7E"
+          },
+          {
+            "code": "bad_address",
+            "severity": "error",
+            "offset": 3,
+            "length": 1,
+            "message": "地址字段应为 0xFF，实际 0x03"
+          },
+          {
+            "code": "bad_control",
+            "severity": "error",
+            "offset": 5,
+            "length": 1,
+            "message": "控制字段应为 0x03（未编号信息），实际 0x00"
+          },
+          {
+            "code": "unknown_protocol",
+            "severity": "warning",
+            "offset": 7,
+            "length": 1,
+            "message": "未知协议字段 0x2154（本实验未登记）"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 49,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x0FC5"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "confidence": 0.8,
+        "explanation": "字节流被拆成多个结构不完整的帧段，疑似定界符错位。",
+        "evidence": [
+          {
+            "offset": null,
+            "bytes": "",
+            "why": "多个帧段无法拼接成合法帧"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "d04",
+      "title": "帧外杂散字节",
+      "family": "delimiter",
+      "tricky": false,
+      "description": "正常帧之前混入 00 AA 55，接收端在定界符之前无法归属。",
+      "expected_codes": [
+        "stray_bytes"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "codes": [
+          "stray_bytes"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.051,
+        "findings": [
+          {
+            "code": "stray_bytes",
+            "severity": "error",
+            "offset": 0,
+            "length": 3,
+            "message": "帧外出现 3 个杂散字节（缺少定界或线路噪声）"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "delimiter",
+        "confidence": 0.8,
+        "explanation": "定界符之前存在杂散字节，帧边界发生错位。",
+        "evidence": [
+          {
+            "offset": 0,
+            "bytes": "00 AA 55",
+            "why": "定界符之前出现无法归属的字节"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "f01",
+      "title": "信息字段位翻转",
+      "family": "fcs",
+      "tricky": false,
+      "description": "信息字段中间翻转 1 个比特，帧头与转义均合法，仅 FCS 失配。",
+      "expected_codes": [
+        "bad_fcs"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "fcs",
+        "codes": [
+          "bad_fcs"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.077,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0xC36E"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "f02",
+      "title": "FCS 字段损坏",
+      "family": "fcs",
+      "tricky": false,
+      "description": "直接篡改 FCS 的最后一个字节。",
+      "expected_codes": [
+        "bad_fcs"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "fcs",
+        "codes": [
+          "bad_fcs"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.048,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x0A27，应为 0x5027"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "f03",
+      "title": "信息字节被改写",
+      "family": "fcs",
+      "tricky": false,
+      "description": "一个普通 ASCII 字节 +1，肉眼几乎无法发现。",
+      "expected_codes": [
+        "bad_fcs"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "fcs",
+        "codes": [
+          "bad_fcs"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.049,
+        "findings": [
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x41AE"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "clean",
+        "family": "clean",
+        "confidence": 0.45,
+        "explanation": "帧段结构正常；未验证 FCS，纯字节推理可能漏检 FCS 失配。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检；未发现结构性异常，但 FCS 未被验证，存在漏检可能。",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "t01",
+      "title": "缺少结束定界符",
+      "family": "truncation",
+      "tricky": false,
+      "description": "线缆流在帧尾丢失 0x7E，接收端读不到帧结束。",
+      "expected_codes": [
+        "no_closing_flag"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "codes": [
+          "no_closing_flag"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.049,
+        "findings": [
+          {
+            "code": "no_closing_flag",
+            "severity": "error",
+            "offset": 0,
+            "length": 1,
+            "message": "帧未以 0x7E 结束（流在帧中途终止）"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "confidence": 0.8,
+        "explanation": "帧在最后一个定界符之后仍未闭合，属于截断。",
+        "evidence": [
+          {
+            "offset": 1,
+            "bytes": "FF 7D 23 7D 20 21",
+            "why": "最后一个定界符之后仍有字节，帧没有闭合"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "t02",
+      "title": "帧中途截断",
+      "family": "truncation",
+      "tricky": false,
+      "description": "线缆流被截去一半，接收端只能拿到半个帧体。",
+      "expected_codes": [
+        "no_closing_flag"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "codes": [
+          "bad_fcs",
+          "no_closing_flag"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.031,
+        "findings": [
+          {
+            "code": "no_closing_flag",
+            "severity": "error",
+            "offset": 0,
+            "length": 1,
+            "message": "帧未以 0x7E 结束（流在帧中途终止）"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 23,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x3A64，应为 0x5F8D"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "confidence": 0.8,
+        "explanation": "帧在最后一个定界符之后仍未闭合，属于截断。",
+        "evidence": [
+          {
+            "offset": 1,
+            "bytes": "FF 7D 23 7D 20 21",
+            "why": "最后一个定界符之后仍有字节，帧没有闭合"
+          }
+        ],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "t03",
+      "title": "帧体过短",
+      "family": "truncation",
+      "tricky": false,
+      "description": "只剩地址、控制与部分协议字段，不足最小帧长。",
+      "expected_codes": [
+        "too_short"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "codes": [
+          "too_short"
+        ],
+        "error_count": 1,
+        "elapsed_ms": 0.009,
+        "findings": [
+          {
+            "code": "too_short",
+            "severity": "error",
+            "offset": 1,
+            "length": 1,
+            "message": "帧体仅 4 字节，至少需要 6 字节（地址+控制+协议+FCS）"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "truncation",
+        "confidence": 0.7,
+        "explanation": "唯一帧段长度不足 6 字节，残帧被截断。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "a01",
+      "title": "地址字段错误",
+      "family": "field",
+      "tricky": false,
+      "description": "地址应为 0xFF，被改成 0x00（同时导致 FCS 失配）。",
+      "expected_codes": [
+        "bad_address"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "field",
+        "codes": [
+          "bad_address",
+          "bad_fcs"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.05,
+        "findings": [
+          {
+            "code": "bad_address",
+            "severity": "error",
+            "offset": 1,
+            "length": 1,
+            "message": "地址字段应为 0xFF，实际 0x00"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 49,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x207C"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "field",
+        "confidence": 0.8,
+        "explanation": "帧头地址、控制字段或协议字段不符合 PPP 约定。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "a02",
+      "title": "控制字段错误",
+      "family": "field",
+      "tricky": false,
+      "description": "控制应为 0x03，被改成 0x00（同时导致 FCS 失配）。",
+      "expected_codes": [
+        "bad_control"
+      ],
+      "rules": {
+        "verdict": "anomaly",
+        "family": "field",
+        "codes": [
+          "bad_control",
+          "bad_fcs"
+        ],
+        "error_count": 2,
+        "elapsed_ms": 0.053,
+        "findings": [
+          {
+            "code": "bad_control",
+            "severity": "error",
+            "offset": 2,
+            "length": 1,
+            "message": "控制字段应为 0x03（未编号信息），实际 0x00"
+          },
+          {
+            "code": "bad_fcs",
+            "severity": "error",
+            "offset": 48,
+            "length": 1,
+            "message": "FCS 校验失败：接收 0x5027，应为 0x4269"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "field",
+        "confidence": 0.8,
+        "explanation": "帧头地址、控制字段或协议字段不符合 PPP 约定。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    },
+    {
+      "sid": "a03",
+      "title": "未登记协议字段",
+      "family": "field",
+      "tricky": false,
+      "description": "协议字段 0x4243，FCS 正确，但不在实验登记表中。",
+      "expected_codes": [
+        "unknown_protocol"
+      ],
+      "rules": {
+        "verdict": "suspicious",
+        "family": "field",
+        "codes": [
+          "unknown_protocol"
+        ],
+        "error_count": 0,
+        "elapsed_ms": 0.05,
+        "findings": [
+          {
+            "code": "unknown_protocol",
+            "severity": "warning",
+            "offset": 4,
+            "length": 1,
+            "message": "未知协议字段 0x4243（本实验未登记）"
+          }
+        ]
+      },
+      "llm": {
+        "verdict": "anomaly",
+        "family": "field",
+        "confidence": 0.8,
+        "explanation": "帧头地址、控制字段或协议字段不符合 PPP 约定。",
+        "evidence": [],
+        "checks": "按 0x7E 把字节流切分为帧段，检查每段长度与帧头（FF 03）；逐段扫描 0x7D 转义对，确认没有非法或残缺转义；校验地址、控制与协议字段是否在已知集合内；未计算 FCS：字节模式推理无法可靠执行 CRC-16 校验，仅 FCS 失配的样本会被漏检",
+        "model": "offline-sim",
+        "latency_ms": 0.0,
+        "simulated": true,
+        "error": "",
+        "usage": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PPP Frame Lab · 帧同步的规则检测与 AI 异常分析</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4f8b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='white' text-anchor='middle'%3E7E%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">7E</div>
+    <div class="brand-text">
+      <h1>PPP Frame Lab</h1>
+      <p>PPP 帧同步的规则检测与 AI 异常分析</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="llmBadge" class="badge muted">LLM 状态检测中…</span>
+    <a class="ghost-link" href="/report" target="_blank" rel="noopener">实验报告 ↗</a>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="页面导航">
+  <button type="button" data-tab="overview" class="active">概览</button>
+  <button type="button" data-tab="builder">帧构造</button>
+  <button type="button" data-tab="detector">异常检测</button>
+  <button type="button" data-tab="evaluation">批量评测</button>
+  <button type="button" data-tab="theory">协议原理</button>
+</nav>
+
+<main>
+  <!-- 概览 -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="hero card">
+      <div class="hero-text">
+        <span class="eyebrow">选题 12 · 网络协议实验</span>
+        <h2>把一帧 PPP 拆到字节，<br>让规则和模型同时给出判断。</h2>
+        <p>模拟 PPP 帧的封装与解封装，在字节流中人为注入定界符错位、转义字符错误等异常；
+           用协议规则引擎逐字段校验，再用免费 LLM 从字节模式推理，对比两者在 27 个场景上的表现。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn primary" data-goto="detector">开始异常检测 →</button>
+          <button type="button" class="btn" data-goto="builder">构造一帧</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="frame-schematic">
+          <span class="cell flag">7E</span>
+          <span class="cell addr">FF</span>
+          <span class="cell ctrl">03</span>
+          <span class="cell proto">00 21</span>
+          <span class="cell info">70 61 79 6C 6F 61 64</span>
+          <span class="cell fcs">FCS</span>
+          <span class="cell flag">7E</span>
+        </div>
+        <div class="schematic-labels">
+          <span>标志</span><span>地址</span><span>控制</span><span>协议</span><span>信息</span><span>校验</span><span>标志</span>
+        </div>
+        <p class="schematic-note">任何裸 0x7E 都会被接收端当作帧边界</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat">
+        <span class="stat-label">场景总数</span>
+        <strong id="statTotal">—</strong>
+        <span class="stat-foot">9 个正常帧 + 5 类异常</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">规则族级准确率</span>
+        <strong id="statRuleAcc">—</strong>
+        <span class="stat-foot">确定性的字段与 FCS 校验</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">LLM 族级准确率</span>
+        <strong id="statLlmAcc">—</strong>
+        <span class="stat-foot" id="statLlmFoot">字节模式推理</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">平均时延</span>
+        <strong id="statLatency">—</strong>
+        <span class="stat-foot">规则引擎单场景</span>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>检测流程</h3>
+        <ol class="flow">
+          <li><span class="flow-no">1</span><div><strong>封装</strong><p>地址 / 控制 / 协议 / 信息字段拼接，计算 FCS，再做字节填充。</p></div></li>
+          <li><span class="flow-no">2</span><div><strong>注入异常</strong><p>漏转义 0x7E、非法转义值、帧中插标志、截断、FCS 损坏。</p></div></li>
+          <li><span class="flow-no">3</span><div><strong>规则检测</strong><p>按 0x7E 切帧，校验转义、字段、FCS，定位到字节偏移。</p></div></li>
+          <li><span class="flow-no">4</span><div><strong>LLM 分析</strong><p>把十六进制字节流交给模型，要求结构化 JSON 判断与证据。</p></div></li>
+          <li><span class="flow-no">5</span><div><strong>对比评测</strong><p>族级准确率、异常二分类、时延与可解释性逐项比较。</p></div></li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>数据集构成</h3>
+        <p class="muted small">27 个手工场景，覆盖定界与转义两类核心异常，以及 FCS、截断、字段错误。</p>
+        <div id="familyBars" class="bars"><p class="muted">加载中…</p></div>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card note-card">
+        <h3>规则引擎擅长什么</h3>
+        <ul class="clean-list">
+          <li>FCS 是全字节的确定性校验，CRC 残差不为 0xF0B8 就一定是坏帧。</li>
+          <li>转义序列只有合法与非法两种，0x7D 后跟非 0x20–0x3F 立即暴露。</li>
+          <li>每条结论都带帧号与字节偏移，可复现、可审计。</li>
+        </ul>
+      </article>
+      <article class="card note-card">
+        <h3>LLM 带来什么</h3>
+        <ul class="clean-list">
+          <li>用自然语言解释“这串字节为什么可疑”，适合教学与排障。</li>
+          <li>能跨帧观察结构的整体性，比如多个残段拼接失败。</li>
+          <li>不做 CRC 计算时，仅 FCS 失配的样本会被漏掉；需要规则兜底。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 帧构造 -->
+  <section id="tab-builder" class="tab-panel">
+    <header class="section-head">
+      <div>
+        <h2>帧构造器</h2>
+        <p>输入各字段，观察封装结果与“关闭填充”时帧边界如何被破坏。</p>
+      </div>
+      <span class="hint">信息字段上限 1500 字节</span>
+    </header>
+
+    <div class="builder-grid">
+      <form id="buildForm" class="card form" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span>协议字段（十六进制）</span>
+            <input id="buildProtocol" name="protocol" value="0021" list="protocolOptions" spellcheck="false">
+            <datalist id="protocolOptions"></datalist>
+          </label>
+          <label class="field narrow">
+            <span>地址</span>
+            <input id="buildAddress" name="address" value="FF" spellcheck="false">
+          </label>
+          <label class="field narrow">
+            <span>控制</span>
+            <input id="buildControl" name="control" value="03" spellcheck="false">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>信息字段</span>
+          <textarea id="buildInfo" name="info" rows="4" spellcheck="false">PPP ~ } payload</textarea>
+        </label>
+
+        <div class="field-row baseline">
+          <div class="segmented" role="group" aria-label="信息字段格式">
+            <label><input type="radio" name="info_format" value="text" checked><span>文本</span></label>
+            <label><input type="radio" name="info_format" value="hex"><span>十六进制</span></label>
+          </div>
+          <span id="buildInfoLen" class="muted small">0 字节</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="buildSubmit">封装并对比</button>
+          <button type="button" class="btn" id="buildExample">插入转义示例</button>
+        </div>
+      </form>
+
+      <aside class="card side-note">
+        <h3>这一帧会经过什么</h3>
+        <dl class="kv">
+          <div><dt>FCS</dt><dd>地址到信息字段的 CRC-16/X.25，初值 0xFFFF。</dd></div>
+          <div><dt>字节填充</dt><dd>0x7E→7D 5E，0x7D→7D 5D，小于 0x20 的字节→7D 加异或 0x20。</dd></div>
+          <div><dt>关闭填充</dt><dd>还原“没有透明传输机制的网络”会发生什么。</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div id="buildResult" class="build-result hidden">
+      <div id="frameMeta" class="frame-meta"></div>
+      <div class="grid-2">
+        <article class="card hex-card">
+          <header><h3>填充开启</h3><span id="stuffedCount" class="pill"></span></header>
+          <div id="stuffedHex" class="hexblock"></div>
+          <div id="stuffedParse" class="parse-summary"></div>
+        </article>
+        <article class="card hex-card">
+          <header><h3>填充关闭</h3><span id="plainCount" class="pill"></span></header>
+          <div id="plainHex" class="hexblock"></div>
+          <div id="plainParse" class="parse-summary"></div>
+        </article>
+      </div>
+      <div id="buildNotes" class="callout warn"></div>
+    </div>
+  </section>
+
+  <!-- 异常检测 -->
+  <section id="tab-detector" class="tab-panel">
+    <header class="section-head">
+      <div>
+        <h2>异常检测</h2>
+        <p>选择注入场景或粘贴任意字节流，同时运行规则引擎与 LLM 分析。</p>
+      </div>
+      <span id="detectorLlm" class="badge muted">LLM 状态检测中…</span>
+    </header>
+
+    <div class="detector-grid">
+      <aside class="card controls">
+        <label class="field">
+          <span>样例场景</span>
+          <select id="scenarioSelect"><option value="">自定义字节流</option></select>
+        </label>
+
+        <div id="scenarioInfo" class="scenario-info muted">选择一个场景查看异常是如何注入的。</div>
+
+        <label class="field">
+          <span>字节流（十六进制，可用空格分隔）</span>
+          <textarea id="detectHex" rows="6" spellcheck="false" placeholder="7E FF 03 00 21 ... 7E"></textarea>
+        </label>
+
+        <div class="row between">
+          <span id="hexLen" class="muted small">0 字节</span>
+          <span class="muted small">上限 8192 字节</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn primary" id="detectBtn">检测</button>
+          <button type="button" class="btn" id="randomScenario">随机场景</button>
+        </div>
+        <button type="button" class="linkish" id="clearHex">清空字节流</button>
+      </aside>
+
+      <div class="results">
+        <article class="card">
+          <header class="card-head">
+            <h3>字节视图</h3>
+            <div class="legend">
+              <span><i class="swatch error"></i>规则错误</span>
+              <span><i class="swatch warn"></i>规则警告</span>
+              <span><i class="swatch llm"></i>LLM 证据</span>
+              <span><i class="swatch span"></i>注入位置</span>
+            </div>
+          </header>
+          <div id="streamView" class="hexview"><p class="muted placeholder">检测后在这里查看按偏移标注的字节。</p></div>
+        </article>
+
+        <div class="grid-2 compare-grid">
+          <article class="card result-card" id="rulesCard">
+            <h3>规则引擎</h3>
+            <p class="muted placeholder">等待检测。</p>
+          </article>
+          <article class="card result-card" id="llmCard">
+            <h3>LLM 分析</h3>
+            <p class="muted placeholder">等待检测。</p>
+          </article>
+        </div>
+
+        <div id="compareBar" class="card compare-bar hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 批量评测 -->
+  <section id="tab-evaluation" class="tab-panel">
+    <header class="section-head">
+      <div>
+        <h2>规则 vs LLM：批量评测</h2>
+        <p>在全部 27 个场景上运行两种方法，比较族级准确率、异常检出率与时延。</p>
+      </div>
+      <button type="button" class="btn primary" id="runEval">重新运行评测</button>
+    </header>
+
+    <div id="evalStatus" class="callout">正在读取评测结果…</div>
+    <div class="stats-grid" id="evalStats"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>核心指标</h3>
+        <div class="table-wrap"><table id="metricTable"></table></div>
+      </article>
+      <article class="card">
+        <h3>各类别召回率</h3>
+        <div class="table-wrap"><table id="familyTable"></table></div>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head">
+        <h3>混淆矩阵（规则方法）</h3>
+        <span class="muted small">行：期望类别，列：规则判定</span>
+      </header>
+      <div id="confusion" class="confusion"><p class="muted">暂无数据。</p></div>
+    </article>
+
+    <article class="card">
+      <header class="card-head">
+        <h3>逐场景结果</h3>
+        <span class="muted small">tricky 场景仅在二分类指标中统计</span>
+      </header>
+      <div class="table-wrap"><table id="scenarioTable"></table></div>
+    </article>
+  </section>
+
+  <!-- 协议原理 -->
+  <section id="tab-theory" class="tab-panel">
+    <header class="section-head">
+      <div>
+        <h2>协议原理笔记</h2>
+        <p>实验涉及的关键机制：帧格式、FCS、字节填充、零比特填充与透明传输。</p>
+      </div>
+    </header>
+
+    <div class="theory-grid">
+      <article class="card prose">
+        <h3>1. PPP 帧格式</h3>
+        <table class="table">
+          <thead><tr><th>字段</th><th>长度</th><th>本实验取值</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>Flag</td><td>1 B</td><td><code>7E</code></td><td>帧定界符，标志帧的开始与结束</td></tr>
+            <tr><td>Address</td><td>1 B</td><td><code>FF</code></td><td>PPP 固定为广播地址 0xFF</td></tr>
+            <tr><td>Control</td><td>1 B</td><td><code>03</code></td><td>无编号信息帧 UI</td></tr>
+            <tr><td>Protocol</td><td>2 B</td><td><code>0021</code> 等</td><td>标识信息字段的协议（IPv4、LCP…）</td></tr>
+            <tr><td>Information</td><td>0–1500 B</td><td>用户负载</td><td>上层数据，可含任意字节</td></tr>
+            <tr><td>FCS</td><td>2 B</td><td>CRC-16/X.25</td><td>校验地址到信息字段，小端传输</td></tr>
+            <tr><td>Flag</td><td>1 B</td><td><code>7E</code></td><td>结束标志，可与下一帧的开始标志共用</td></tr>
+          </tbody>
+        </table>
+        <p>PPP 帧没有长度字段，接收端完全依赖 0x7E 判断边界。因此信息字段里出现的 0x7E
+           必须经过填充，否则就是一次真正的帧同步错误。</p>
+      </article>
+
+      <article class="card prose">
+        <h3>2. FCS 与 CRC-16/X.25</h3>
+        <p>本实验使用反射多项式 <code>0x8408</code>、初值 <code>0xFFFF</code>，
+           对地址、控制、协议和信息字段逐字节计算，结果取反后以小端写入。接收端把 FCS
+           两个字节也纳入计算，若最终残差等于 <code>0xF0B8</code> 则校验通过。</p>
+        <pre class="code">def fcs16(data, fcs=0xFFFF):
+    for byte in data:
+        fcs ^= byte
+        for _ in range(8):
+            fcs = (fcs &gt;&gt; 1) ^ 0x8408 if fcs &amp; 1 else fcs &gt;&gt; 1
+    return fcs
+
+send = (fcs16(body) ^ 0xFFFF).to_bytes(2, "little")</pre>
+        <p>FCS 能发现任意单比特、双比特错误以及大多数突发错误，但它只能“发现”而无法“纠正”。
+           一旦帧边界被错位的 0x7E 切开，丢失的字节会让 FCS 也无法完整覆盖整帧。</p>
+        <p class="example-line">示例：协议 <code>0021</code>、信息 <code>hello</code> → FCS <code id="theoryFcs">计算中…</code></p>
+      </article>
+
+      <article class="card prose">
+        <h3>3. 字节填充：让 0x7E 透明</h3>
+        <p>PPP 在同步/异步链路上都用转义字符 <code>0x7D</code> 做透明传输：</p>
+        <table class="table">
+          <thead><tr><th>原始字节</th><th>线缆上的编码</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>7E</code></td><td><code>7D 5E</code></td><td>0x7E XOR 0x20 = 0x5E，防止被当成定界符</td></tr>
+            <tr><td><code>7D</code></td><td><code>7D 5D</code></td><td>0x7D XOR 0x20 = 0x5D，防止转义符歧义</td></tr>
+            <tr><td><code>00–1F</code></td><td><code>7D (b XOR 20)</code></td><td>控制字符，异步链路常见做法</td></tr>
+          </tbody>
+        </table>
+        <p>例如信息字段 <code>7E 7D 11</code> 会被编码成 <code>7D 5E 7D 5D 7D 31</code>；
+           接收端看到 0x7D 就异或 0x20 还原，看到裸 0x7E 才认为是帧边界。</p>
+        <p>如果发送端漏掉填充，接收端会在帧中间提前结束当前帧、把后半段当成新帧，
+           于是出现“半帧 + 杂散字节 + FCS 失配”的连锁现象——这正是规则引擎的
+           <code>delimiter_suspect</code> 要识别的模式。</p>
+      </article>
+
+      <article class="card prose">
+        <h3>4. 零比特填充与字节填充的区别</h3>
+        <p>HDLC 面向比特同步时使用零比特填充：发送端每遇到 5 个连续 1 就插入一个 0，
+           保证帧内容里永远不会出现 6 个连续 1（即 0x7E 的比特模式 01111110）。
+           接收端每收到 5 个连续 1 就删掉后面的 0，恢复原始比特流。</p>
+        <p>PPP 在八位组同步链路上采用字节填充，在异步链路上也采用字节填充，
+           本实验模拟的是字节填充。两者目标一致：<strong>让定界符在信息字段中不出现</strong>，
+           从而保证接收端只看 0x7E 就能正确切帧。区别在于作用粒度——比特还是字节。</p>
+      </article>
+
+      <article class="card prose">
+        <h3>5. 为什么规则与 LLM 要对比</h3>
+        <table class="table">
+          <thead><tr><th>维度</th><th>规则引擎</th><th>LLM</th></tr></thead>
+          <tbody>
+            <tr><td>FCS 校验</td><td>精确计算 CRC 残差</td><td>通常不计算，容易漏检</td></tr>
+            <tr><td>转义合法性</td><td>逐字节状态机，零漏报</td><td>可识别明显的 0x7D 异常</td></tr>
+            <tr><td>字节偏移</td><td>精确定位</td><td>给出证据片段，可能偏移不准</td></tr>
+            <tr><td>可解释性</td><td>固定规则，便于审计</td><td>自然语言解释，适合教学</td></tr>
+            <tr><td>时延</td><td>微秒级</td><td>网络往返，秒级</td></tr>
+          </tbody>
+        </table>
+        <p>结论：在帧同步这种有严格形式定义的场景里，规则是可靠的第一道防线；
+           LLM 的价值在于解释异常模式、辅助人工研判，而不是替代 CRC。生产系统应
+           “规则判定 + 模型解释”，并让模型输出结构化证据以便复核。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>PPP Frame Lab</strong>
+    <span>纯 Python 标准库 · 离线可运行 · 数据与结论可复现</span>
+  </div>
+  <div class="footer-links">
+    <a href="/report" target="_blank" rel="noopener">实验报告</a>
+    <span>·</span>
+    <code>python run.py serve</code>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
